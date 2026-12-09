@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Suraksha — Nepal Disaster Ready Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef1f4; --ink:#14202e; --muted:#5b6b7d;
+  --line:#dde3ea; --crimson:#c8102e; --crimson-dark:#9c0c24; --blue:#003893; --blue-soft:#e6ecf8;
+  --amber:#b45309; --amber-bg:#fef3c7; --green:#15803d; --green-bg:#dcfce7;
+  --red-bg:#fee2e2; --shadow:0 10px 30px rgba(20,32,46,.08); --radius:18px;
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d141d; --surface:#16202e; --surface2:#1d2a3c; --ink:#eef3f8; --muted:#9db0c4;
+    --line:#2a3a4f; --blue-soft:#1b2c4d; --amber-bg:#3a2b0e; --green-bg:#12351f; --red-bg:#3d1717;
+    --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans","Noto Sans Devanagari",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Archivo","Noto Sans Devanagari",sans-serif;line-height:1.08;margin:0}
+a{color:var(--blue)}
+button{font-family:inherit;cursor:pointer}
+.nep{font-family:"Noto Sans Devanagari",sans-serif}
+
+/* ---------- Emergency strip ---------- */
+.estrip{position:sticky;top:0;z-index:50;background:var(--crimson);color:#fff;box-shadow:0 4px 18px rgba(200,16,46,.35)}
+.estrip-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.estrip-in::-webkit-scrollbar{display:none}
+.estrip b{font-family:"Archivo",sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.ecall{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;border:1px solid rgba(255,255,255,.35)}
+.ecall:hover{background:rgba(255,255,255,.28)}
+.ecall .n{font-size:1rem;font-weight:800}
+
+/* ---------- Hero ---------- */
+.hero{max-width:1120px;margin:0 auto;padding:34px 18px 8px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;letter-spacing:-.02em}
+.hero h1 .red{color:var(--crimson)}
+.hero .sub{font-size:clamp(1.02rem,2vw,1.22rem);color:var(--muted);max-width:56ch;margin-top:14px}
+.hero .sub strong{color:var(--ink)}
+.flagbar{display:flex;gap:6px;margin-bottom:18px}
+.flagbar span{height:6px;border-radius:99px}
+.flagbar .a{width:64px;background:var(--crimson)} .flagbar .b{width:64px;background:var(--blue)} .flagbar .c{width:26px;background:var(--amber)}
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.hero-card h3{font-size:1.02rem}
+.now-btn{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:600;font-size:.95rem}
+.now-btn:hover{border-color:var(--crimson)}
+.now-btn .dot{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1.05rem;background:var(--surface)}
+.now-btn small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:18px}
+section{margin-top:38px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+.sec-head .nep{color:var(--crimson);font-weight:700;font-size:1.02rem}
+.sec-lede{color:var(--muted);max-width:68ch;margin:0 0 18px}
+
+/* ---------- Now panel ---------- */
+.now-panel{display:none;background:var(--surface);border:2px solid var(--crimson);border-radius:var(--radius);padding:20px;margin-top:16px}
+.now-panel.open{display:block}
+.now-panel h3{color:var(--crimson);font-size:1.15rem;margin-bottom:10px}
+.now-panel ol{margin:0;padding-left:20px;display:grid;gap:7px}
+.now-panel li::marker{font-weight:800;color:var(--crimson)}
+
+/* ---------- Checklist ---------- */
+.progress-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.progress-wrap .big{font-family:"Archivo",sans-serif;font-size:2rem;font-weight:900;line-height:1}
+.pbar{flex:1;min-width:180px;height:14px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.pbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:99px;transition:width .35s ease}
+.pmsg{font-weight:600;color:var(--muted);font-size:.92rem}
+.bag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.bag-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.bag-card h3{font-size:1.02rem;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.bag-card h3 .ic{width:36px;height:36px;border-radius:10px;background:var(--blue-soft);display:grid;place-items:center;font-size:1.1rem}
+.bag-card p{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+.item{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--line);padding:11px 2px;min-height:44px;color:var(--ink);font-size:.94rem;font-weight:500}
+.item .box{flex:0 0 auto;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;margin-top:1px;transition:all .15s}
+.item.done .box{background:var(--green);border-color:var(--green)}
+.item.done .txt{color:var(--muted);text-decoration:line-through}
+.item small{display:block;color:var(--muted);font-weight:400;font-size:.8rem;text-decoration:none}
+.reset-btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600}
+
+/* ---------- Hazard tabs ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.94rem}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hazard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.hazard-top{padding:20px 22px 4px}
+.hazard-top h3{font-size:1.35rem}
+.hazard-top p{color:var(--muted);margin:6px 0 14px;max-width:70ch}
+.phase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+@media(max-width:820px){.phase-grid{grid-template-columns:1fr}}
+.phase{padding:18px 22px 22px;border-top:1px solid var(--line)}
+.phase+.phase{border-left:1px solid var(--line)}
+@media(max-width:820px){.phase+.phase{border-left:none}}
+.phase h4{margin:0 0 10px;font-family:"Archivo",sans-serif;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.phase h4 .tag{padding:3px 9px;border-radius:99px;font-size:.72rem;letter-spacing:.04em}
+.tag-before{background:var(--blue-soft);color:var(--blue)} @media(prefers-color-scheme:dark){.tag-before{color:#9db9f2}}
+.tag-during{background:var(--red-bg);color:var(--crimson)}
+.tag-after{background:var(--green-bg);color:var(--green)}
+.phase ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.92rem}
+.phase li::marker{color:var(--muted)}
+
+/* ---------- Plan builder ---------- */
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:820px){.plan-grid{grid-template-columns:1fr}}
+.form-card,.plan-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 5px}
+label:first-child{margin-top:0}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem}
+textarea{min-height:64px;resize:vertical}
+.gen-btn{margin-top:18px;width:100%;min-height:50px;border:none;border-radius:12px;background:var(--crimson);color:#fff;font-weight:800;font-size:1rem}
+.gen-btn:hover{background:var(--crimson-dark)}
+.plan-card{border:2px dashed var(--muted)}
+.plan-card h3{font-size:1.1rem;margin-bottom:10px}
+.plan-card dl{margin:0;display:grid;gap:9px;font-size:.94rem}
+.plan-card dt{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.plan-card dd{margin:1px 0 0}
+.plan-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.plan-actions button{min-height:44px;padding:9px 16px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700}
+.plan-empty{color:var(--muted)}
+
+/* ---------- Contacts ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;flex-direction:column;gap:3px}
+.contact .num{font-family:"Archivo",sans-serif;font-size:1.7rem;font-weight:900;color:var(--crimson);line-height:1}
+.contact b{font-size:.98rem}
+.contact span{color:var(--muted);font-size:.85rem}
+.contact a.call{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:.9rem}
+
+/* ---------- First aid / region ---------- */
+.aid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.aid{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.aid h3{font-size:1rem;margin-bottom:8px;display:flex;gap:9px;align-items:center}
+.aid ol,.aid ul{margin:0;padding-left:19px;display:grid;gap:5px;font-size:.92rem}
+.aid p{margin:0;font-size:.92rem}
+.warn{background:var(--amber-bg);border-radius:12px;padding:11px 13px;font-size:.88rem;margin-top:11px;color:var(--ink)}
+.region-out{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px}
+.region-out h3{font-size:1.1rem;margin-bottom:6px}
+.region-out ul{margin:8px 0 0;padding-left:19px;display:grid;gap:5px}
+
+/* ---------- Season strip ---------- */
+.seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.season{border-radius:var(--radius);padding:18px;color:#fff}
+.season h3{font-size:1rem;margin-bottom:5px}
+.season p{margin:0;font-size:.9rem;opacity:.93}
+.season .when{font-family:"Archivo",sans-serif;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;opacity:.85;display:block;margin-bottom:8px}
+.s-monsoon{background:linear-gradient(135deg,#0b4f8a,#003893)}
+.s-winter{background:linear-gradient(135deg,#475569,#1e293b)}
+.s-dry{background:linear-gradient(135deg,#b45309,#92400e)}
+.s-spring{background:linear-gradient(135deg,#15803d,#166534)}
+
+footer{max-width:1120px;margin:44px auto 0;padding:22px 18px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.87rem}
+footer a{color:var(--muted);text-decoration:underline}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:99px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ EMERGENCY STRIP ============ -->
+<div class="estrip" role="region" aria-label="Emergency numbers">
+  <div class="estrip-in">
+    <b>🚨 Emergency</b>
+    <a class="ecall" href="tel:100">Police <span class="n">100</span></a>
+    <a class="ecall" href="tel:101">Fire <span class="n">101</span></a>
+    <a class="ecall" href="tel:102">Ambulance <span class="n">102</span></a>
+    <a class="ecall" href="tel:103">Traffic <span class="n">103</span></a>
+    <a class="ecall" href="tel:1149">Disaster <span class="n">1149</span></a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="flagbar" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>
+  <div class="hero-grid">
+    <div>
+      <h1>Suraksha <span class="red">सुरक्षा</span><br>Nepal Disaster Ready Kit</h1>
+      <p class="sub">Earthquakes, monsoon floods, landslides and fires are part of life in Nepal — being ready is not. This kit gives every family the same things rescue teams wish you had: <strong>a packed go-bag, a meeting plan, the right numbers, and calm steps for the first minutes</strong> of a disaster. No account, no cost — open it, prepare once, share it with your family.</p>
+    </div>
+    <div class="hero-card">
+      <h3>⚡ Something happening right now?</h3>
+      <button class="now-btn" data-now="quake"><span class="dot">🫨</span><span>Earthquake<small>Shaking now, or just stopped</small></span></button>
+      <button class="now-btn" data-now="flood"><span class="dot">🌊</span><span>Flood / landslide<small>Rising water or moving slope nearby</small></span></button>
+      <button class="now-btn" data-now="fire"><span class="dot">🔥</span><span>Fire<small>Smoke or flames in the building</small></span></button>
+      <button class="now-btn" data-now="injury"><span class="dot">🩹</span><span>Someone is injured<small>Bleeding, burns, or unconscious</small></span></button>
+      <div class="now-panel" id="nowPanel" role="region" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ GO-BAG ============ -->
+<section id="gobag">
+  <div class="sec-head"><h2>🎒 The 72-Hour Go-Bag</h2><span class="nep">झोला तयार पार्नुहोस्</span></div>
+  <p class="sec-lede">One bag per family, kept by the door, packed before you need it. After a major earthquake or flood, help can take days to reach you — this bag carries your family through the first 72 hours. Tap each item as you pack it.</p>
+
+  <div class="progress-wrap">
+    <div><div class="big"><span id="pct">0</span>%</div><div class="pmsg">packed</div></div>
+    <div class="pbar" role="progressbar" aria-label="Go-bag packing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
+    <div class="pmsg" id="pmsg">Start with water and documents — they matter most.</div>
+    <button class="reset-btn" id="resetBag" type="button">Reset list</button>
+  </div>
+
+  <div class="bag-grid" id="bagGrid"></div>
+  <p style="color:var(--muted);font-size:.88rem;margin-top:14px">💧 <strong>Water rule:</strong> 3 litres per person per day is the survival target. A family of four needs ~36 litres for 3 days — store what you can carry in the bag, and keep a larger covered container at home. Rotate stored food and water every 6 months; check medicine expiry dates when you do.</p>
+</section>
+
+<!-- ============ HAZARD GUIDES ============ -->
+<section id="hazards">
+  <div class="sec-head"><h2>📖 Know Your Hazards</h2><span class="nep">जोखिम चिन्नुहोस्</span></div>
+  <p class="sec-lede">Nepal sits on an active fault line, under the monsoon, between steep young mountains. Pick a hazard to see what to do <strong>before, during and after</strong> — written for Nepali homes, schools and settlements.</p>
+  <div class="tabs" role="tablist" id="hazardTabs"></div>
+  <div class="hazard" id="hazardPanel"></div>
+</section>
+
+<!-- ============ FAMILY PLAN ============ -->
+<section id="plan">
+  <div class="sec-head"><h2>👨‍👩‍👧 Family Emergency Plan</h2><span class="nep">पारिवारिक योजना</span></div>
+  <p class="sec-lede">When phones die and roads close, a plan made today is how your family finds each other. Fill this in together, generate your plan card, then download it and keep a printed copy in the go-bag and one at a relative's home in another town.</p>
+  <div class="plan-grid">
+    <form class="form-card" id="planForm">
+      <label for="fName">Family / household name</label>
+      <input type="text" id="fName" placeholder="e.g. Saud family, Mahendranagar" autocomplete="off">
+      <label for="fMeet1">Meeting point near home (open ground, school yard…)</label>
+      <input type="text" id="fMeet1" placeholder="e.g. School playground, Ward 5" autocomplete="off">
+      <label for="fMeet2">Backup meeting point outside your area</label>
+      <input type="text" id="fMeet2" placeholder="e.g. Uncle's house, Dhangadhi" autocomplete="off">
+      <label for="fContact">Out-of-area contact (relative in another district)</label>
+      <input type="text" id="fContact" placeholder="Name — relationship" autocomplete="off">
+      <label for="fPhone">Their phone number</label>
+      <input type="tel" id="fPhone" placeholder="98XXXXXXXX" autocomplete="off">
+      <label for="fNeeds">Anyone needing extra help (children, elderly, disability, medicines)</label>
+      <textarea id="fNeeds" placeholder="e.g. Grandmother — BP medicine daily; youngest child aged 4"></textarea>
+      <label for="fHome">Home address &amp; ward</label>
+      <input type="text" id="fHome" placeholder="Village / town, ward no., district" autocomplete="off">
+      <button class="gen-btn" type="submit">Generate my plan card →</button>
+    </form>
+    <div class="plan-card" id="planCard">
+      <h3>📋 Your plan card</h3>
+      <p class="plan-empty">Fill in the form and tap “Generate” — your card appears here, ready to download and print. Nothing you type leaves this device.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section id="contacts">
+  <div class="sec-head"><h2>📞 Emergency Contacts — Nepal</h2><span class="nep">आपतकालीन नम्बरहरू</span></div>
+  <p class="sec-lede">Free to call from any phone in Nepal, even without balance on most networks. Save these in your phone today under “Emergency” so you are not searching during one.</p>
+  <div class="contact-grid">
+    <div class="contact"><span class="num">100</span><b>Nepal Police</b><span>Crime, rescue coordination, missing persons</span><a class="call" href="tel:100">Call 100</a></div>
+    <div class="contact"><span class="num">101</span><b>Fire Brigade</b><span>Fire in homes, markets, forests</span><a class="call" href="tel:101">Call 101</a></div>
+    <div class="contact"><span class="num">102</span><b>Ambulance</b><span>Medical emergencies, patient transport</span><a class="call" href="tel:102">Call 102</a></div>
+    <div class="contact"><span class="num">103</span><b>Traffic Police</b><span>Road accidents, blocked highways</span><a class="call" href="tel:103">Call 103</a></div>
+    <div class="contact"><span class="num">1149</span><b>National Disaster Hotline</b><span>NDRRMA — disaster reporting &amp; response</span><a class="call" href="tel:1149">Call 1149</a></div>
+    <div class="contact"><span class="num">1098</span><b>Child Helpline</b><span>Children in danger, lost or separated children</span><a class="call" href="tel:1098">Call 1098</a></div>
+    <div class="contact"><span class="num">1145</span><b>Women's Helpline</b><span>Violence and abuse support — “Khabar Garaun”</span><a class="call" href="tel:1145">Call 1145</a></div>
+    <div class="contact"><span class="num">1113</span><b>Electricity (NEA)</b><span>Fallen lines, outages, electrical danger</span><a class="call" href="tel:1113">Call 1113</a></div>
+  </div>
+  <p style="color:var(--muted);font-size:.88rem;margin-top:13px">Also know your own: your <strong>ward office</strong>, your <strong>nearest health post / hospital</strong>, and your <strong>local Nepal Red Cross chapter</strong> — add them to your plan card above. During a disaster, local help almost always arrives before national help.</p>
+</section>
+
+<!-- ============ FIRST AID ============ -->
+<section id="firstaid">
+  <div class="sec-head"><h2>🩹 First Aid — The First Minutes</h2><span class="nep">प्राथमिक उपचार</span></div>
+  <p class="sec-lede">You are the first responder for your own family. These are the basics taught by the Nepal Red Cross — enough to keep someone alive until the ambulance or health post takes over.</p>
+  <div class="aid-grid">
+    <div class="aid"><h3>🩸 Heavy bleeding</h3><ol><li>Press a clean cloth firmly on the wound.</li><li>Keep pressing — don't peek for at least 10 minutes.</li><li>Raise the injured part above the heart if you can.</li><li>Add more cloth on top if blood soaks through; never remove the first layer.</li></ol></div>
+    <div class="aid"><h3>🔥 Burns</h3><ol><li>Cool under clean running water for at least 10 minutes.</li><li>Remove rings / tight items before swelling starts.</li><li>Cover loosely with a clean, dry cloth.</li></ol><div class="warn">⚠️ Never apply oil, toothpaste, mud or ink to a burn.</div></div>
+    <div class="aid"><h3>😵 Unconscious but breathing</h3><ol><li>Turn them onto their side (recovery position) so the tongue and vomit can't block the airway.</li><li>Loosen tight clothing, keep them warm.</li><li>Stay with them and call 102.</li></ol><div class="warn">⚠️ Give nothing to eat or drink to an unconscious person.</div></div>
+    <div class="aid"><h3>🦴 Suspected fracture</h3><ol><li>Keep the limb still — support it with a splint (stick, rolled newspaper) and cloth ties.</li><li>Don't try to straighten it.</li><li>Move the person only if the place itself is dangerous.</li></ol></div>
+    <div class="aid"><h3>🐍 Snakebite (Terai &amp; hills)</h3><ol><li>Keep the person calm and the bitten limb still and low.</li><li>Remove rings and tight clothing near the bite.</li><li>Get to a hospital or snakebite treatment centre fast — note the time of the bite.</li></ol><div class="warn">⚠️ No tourniquet, no cutting, no sucking, no herbal paste. These delay real treatment and cost lives.</div></div>
+    <div class="aid"><h3>💧 After floods — safe water</h3><ul><li>Boil water for 1 full minute, or use chlorine tablets (Piyush) as directed.</li><li>Never drink flood water, even if it looks clear.</li><li>Wash hands with soap before eating and after toilet use — most post-flood deaths are from diarrhoea, not the flood itself.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ REGION ============ -->
+<section id="region">
+  <div class="sec-head"><h2>🗺️ What Should YOUR Home Prepare For?</h2><span class="nep">तपाईंको क्षेत्रको जोखिम</span></div>
+  <p class="sec-lede">Nepal's three belts face different dangers. Pick where you live for a focused preparation list.</p>
+  <label for="regionSel" style="margin-top:0">I live in…</label>
+  <select id="regionSel" style="max-width:420px">
+    <option value="">— Choose your belt —</option>
+    <option value="terai">🌾 The Terai (plains — e.g. Kanchanpur, Kailali, Jhapa, Chitwan, Rupandehi)</option>
+    <option value="hills">⛰️ The Hills (e.g. Darchula, Kathmandu Valley, Pokhara, Palpa, Sindhuli)</option>
+    <option value="himalaya">🏔️ The Himalaya (e.g. Mustang, Dolpa, Humla, Solukhumbu, Taplejung)</option>
+  </select>
+  <div class="region-out" id="regionOut" hidden></div>
+</section>
+
+<!-- ============ SEASONS ============ -->
+<section id="seasons">
+  <div class="sec-head"><h2>🗓️ Nepal's Danger Calendar</h2></div>
+  <p class="sec-lede">Disasters here follow the seasons. Prepare in the calm months, not the crisis weeks.</p>
+  <div class="seasons">
+    <div class="season s-monsoon"><span class="when">June – September · Monsoon</span><h3>🌧️ Floods &amp; landslides</h3><p>Nepal's deadliest season. Watch river levels and DHM flood forecasts, never cross flooded roads, and move early if slopes above your home start cracking or springs turn muddy.</p></div>
+    <div class="season s-dry"><span class="when">March – May · Dry season</span><h3>🔥 Fire season</h3><p>Forest and house fires peak in the hot, dry, windy months. Clear dry leaves near homes, store kerosene away from cooking areas, and never leave a stove or candle unattended.</p></div>
+    <div class="season s-winter"><span class="when">December – February · Winter</span><h3>🥶 Cold wave &amp; fog</h3><p>Terai cold waves kill quietly — check on elderly neighbours daily, keep rooms ventilated when burning coal or wood for heat (carbon monoxide), and drive slowly in morning fog.</p></div>
+    <div class="season s-spring"><span class="when">All year · No season</span><h3>🫨 Earthquakes</h3><p>Earthquakes give no season and no warning. The only preparation is before: secure heavy furniture, know your open ground, keep the go-bag packed, and practise Drop–Cover–Hold with your children twice a year.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Suraksha — Nepal Disaster Ready Kit.</strong> Built as a free public-good tool for families across Nepal. Guidance follows the public preparedness advice of the <a href="https://ndrrma.gov.np" target="_blank" rel="noopener">National Disaster Risk Reduction and Management Authority (NDRRMA)</a>, the <a href="https://nrcs.org" target="_blank" rel="noopener">Nepal Red Cross Society</a>, and the <a href="https://www.dhm.gov.np" target="_blank" rel="noopener">Department of Hydrology and Meteorology (DHM)</a> — check their sites and the DHM flood/rainfall forecasts during monsoon for live warnings. This page is a preparedness guide, not a substitute for official instructions during an actual emergency: when in doubt, call <strong>100</strong> or <strong>1149</strong>.</p>
+  <p>Share this kit with your family group chat today — the best time to prepare was yesterday; the second-best time is now. 🙏</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= NOW PANELS ================= */
+var NOW = {
+  quake:{title:"🫨 Earthquake — act now",steps:["DROP to the floor, COVER under a strong table, HOLD on until shaking stops. Stay away from windows, mirrors and tall furniture.","If there is no table: crouch beside an inside wall, cover your head and neck with your arms and a cushion or bag.","Do NOT run outside during shaking — most injuries come from falling debris at doors and stairs.","When shaking stops: put on shoes, grab the go-bag, turn off gas and electricity, and walk — don't run — to open ground.","Expect aftershocks. Stay out of damaged buildings even if they look fine.","Text, don't call, to keep lines free. Call 100 or 1149 only for trapped or injured people."]},
+  flood:{title:"🌊 Flood / landslide — act now",steps:["Move UP and AWAY immediately — to higher ground or the highest floor/roof. Do not wait to collect belongings.","Never walk or drive through flowing water: 15 cm of fast water can knock an adult down; 30 cm can move a car.","If the slope above you is cracking, trees are tilting, or stream water suddenly turns muddy or stops — run sideways away from the slope's path, now.","Stay away from bridges over flooded rivers and from riverbanks — banks collapse without warning.","Avoid flood water entirely: it hides open drains, live wires and snakes.","Call 100 / 1149 and tell them your ward and a landmark."]},
+  fire:{title:"🔥 Fire — act now",steps:["Shout to wake and warn everyone. Get out first — never go back in for belongings or documents.","If there is smoke, crawl low — clean air is near the floor. Cover your nose and mouth with a wet cloth.","Feel doors with the back of your hand before opening: if hot, use another way out.","Turn off the gas cylinder and main switch only if it takes seconds and is on your way out.","Once out, move away from the building and call 101 (fire) and 100 (police).","If your clothes catch fire: STOP, DROP to the ground, ROLL until flames are out."]},
+  injury:{title:"🩹 Someone is injured — act now",steps:["Check the scene is safe first — you cannot help if you become a second victim.","Call 102 for an ambulance; say your location and ward clearly. Send someone to guide it in.","Heavy bleeding: press a clean cloth hard on the wound and keep pressing.","Unconscious but breathing: turn them on their side, keep them warm, give nothing by mouth.","Don't move someone with a possible neck/back injury unless fire or collapse threatens.","Keep the person talking and calm until help arrives — and keep this page's First Aid section open below."]}
+};
+var nowPanel=document.getElementById('nowPanel');
+document.querySelectorAll('.now-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var d=NOW[b.getAttribute('data-now')];
+    var html='<h3>'+d.title+'</h3><ol>';
+    d.steps.forEach(function(s){html+='<li>'+s+'</li>';});
+    html+='</ol>';
+    nowPanel.innerHTML=html; nowPanel.classList.add('open');
+    nowPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+});
+
+/* ================= GO-BAG ================= */
+var BAG=[
+ {icon:"💧",title:"Water & Food",desc:"The survival core of the bag.",items:[
+   ["Drinking water — bottles or pouches","At least 3 litres per person if you can carry it"],
+   ["Dry food for 3 days","Beaten rice (chiura), biscuits, noodles, dalmot, glucose, ORS packets"],
+   ["Baby food / special food","If anyone in the family needs it"],
+   ["Steel cup, plate and spoon","One set per person is ideal"]]},
+ {icon:"📄",title:"Documents & Money",desc:"Copies in a waterproof pouch — originals stay in a safe place.",items:[
+   ["Copies of citizenship, passport, land papers","Sealed in a zip plastic pouch"],
+   ["Family photos with names & phone numbers","Helps reunite separated children"],
+   ["Cash in small notes","ATMs and mobile banking fail in disasters"],
+   ["Written emergency contacts","Paper works when phones die"],
+   ["Copies of prescriptions","For anyone on regular medicine"]]},
+ {icon:"🩹",title:"Health & Hygiene",desc:"Small kit, huge difference in the first days.",items:[
+   ["First-aid basics","Bandages, gauze, antiseptic, paracetamol, ORS"],
+   ["Regular medicines — 7 days","BP, diabetes, asthma medicines for family members"],
+   ["Soap, toothbrush, sanitary pads","Hygiene prevents post-disaster disease"],
+   ["Water purification tablets (Piyush) or a small filter",""],
+   ["Face masks and a spare set of glasses","If anyone wears them"]]},
+ {icon:"🔦",title:"Tools & Light",desc:"For the night of the disaster and the days after.",items:[
+   ["Torch + extra batteries","Head-torch keeps hands free"],
+   ["Power bank, charged","Plus charging cables"],
+   ["Whistle","3 blows = international distress signal; saves your voice"],
+   ["Multi-tool or knife, rope, duct tape",""],
+   ["Lighter / matches in waterproof pouch",""],
+   ["Portable radio if you have one","News works when networks don't"]]},
+ {icon:"👕",title:"Clothing & Shelter",desc:"Warm, dry, and able to sleep outside.",items:[
+   ["One full change of clothes per person","Sealed in plastic against rain"],
+   ["Warm layer + raincoat / plastic sheet","Nights get cold even in the Terai"],
+   ["Blanket or sleeping bag","One per two people minimum"],
+   ["Sturdy shoes by the door","Most quake injuries are cut feet on debris"],
+   ["Small comfort item for each child","A toy or book — calm is a survival tool"]]}
+];
+var bagGrid=document.getElementById('bagGrid');
+var totalItems=0, doneItems=0;
+BAG.forEach(function(cat){
+  var card=document.createElement('div'); card.className='bag-card';
+  var h='<h3><span class="ic">'+cat.icon+'</span>'+cat.title+'</h3><p>'+cat.desc+'</p>';
+  cat.items.forEach(function(it){
+    totalItems++;
+    h+='<button type="button" class="item" aria-pressed="false"><span class="box"></span><span class="txt">'+it[0]+(it[1]?'<small>'+it[1]+'</small>':'')+'</span></button>';
+  });
+  card.innerHTML=h; bagGrid.appendChild(card);
+});
+function updateProgress(){
+  var pct= totalItems? Math.round(doneItems/totalItems*100):0;
+  document.getElementById('pct').textContent=pct;
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pbar').setAttribute('aria-valuenow',pct);
+  var msg = pct===100 ? "🎉 Fully packed! Now place the bag by your door and tell every family member where it is."
+    : pct>=75 ? "Almost there — finish the last category and you're ready."
+    : pct>=40 ? "Good progress. Documents and medicines are the ones people forget."
+    : pct>0 ? "Good start — water and documents first."
+    : "Start with water and documents — they matter most.";
+  document.getElementById('pmsg').textContent=msg;
+}
+bagGrid.addEventListener('click',function(e){
+  var btn=e.target.closest('.item'); if(!btn) return;
+  var done=btn.classList.toggle('done');
+  btn.setAttribute('aria-pressed',done);
+  btn.querySelector('.box').textContent= done ? '✓':'';
+  doneItems += done?1:-1; updateProgress();
+});
+document.getElementById('resetBag').addEventListener('click',function(){
+  document.querySelectorAll('.item.done').forEach(function(b){b.classList.remove('done');b.setAttribute('aria-pressed','false');b.querySelector('.box').textContent='';});
+  doneItems=0; updateProgress(); showToast('Checklist reset — happy packing 🎒');
+});
+
+/* ================= HAZARDS ================= */
+var HAZARDS={
+ quake:{name:"🫨 Earthquake",intro:"Nepal sits where the Indian plate pushes under the Himalaya — the 2015 Gorkha earthquake (M7.8) killed nearly 9,000 people. A large quake in the west or the Valley is a question of when, not if. Preparation is the only warning you will get.",
+  before:["Fix tall furniture, water tanks and gas cylinders to walls; keep heavy items on low shelves.","Keep shoes, a torch and the go-bag by the bed — most quakes people remember strike without any warning.","Agree on your open-ground meeting point (school yard, chowk, field) with the whole family.","Keep corridors and exits clear; never lock the only exit from inside at night.","If building or repairing: follow Nepal's building code (NBC 105) — use bands and proper column ties; a mason trained in earthquake-resistant construction is worth every rupee."],
+  during:["DROP, COVER, HOLD ON — under a strong table, away from glass and tall furniture.","In a mud-and-stone house with a weak structure, if you are on the ground floor near an exit, getting quickly to open ground may be safer — know your house before the quake, not during it.","If outside: move away from buildings, walls, trees and power lines; crouch and cover your head.","If driving: stop away from bridges and slopes, stay in the vehicle until shaking ends."],
+  after:["Expect aftershocks for days — sleep in the safest place you have, even if the house looks undamaged.","Check for gas leaks by smell; if you smell gas, open windows, don't light anything, leave.","Use texts instead of calls; listen to radio for official information, not rumours.","Help neighbours — elderly people and children first — but never enter a cracked building.","Photograph damage before clearing it: useful for relief and insurance claims."]},
+ flood:{name:"🌊 Flood",intro:"Every monsoon, Terai rivers — Kosi, Karnali, Mahakali, Rapti, Bagmati — and hill kholas flood settlements, often at night. Most flood deaths happen when people try to cross water or return home too early.",
+  before:["Know your ground: if your home flooded before, it will flood again — store documents, medicines and valuables high, on lofts or upper shelves.","Follow DHM (dhm.gov.np) river and rainfall forecasts daily in monsoon; learn what your river's danger level is.","Keep a rope, empty sealed jerry cans (they float) and life jackets if you live beside a river.","Agree which high ground or tall public building your family moves to — and the route that avoids low crossings."],
+  during:["Move to high ground at the FIRST warning — night floods rise faster than people expect.","Never cross flowing water on foot or by vehicle, and keep children away from drains, canals and swollen kholas.","Turn off electricity if water enters the house — electrocution kills in floods.","Take the go-bag, documents pouch and medicines; leave everything else."],
+  after:["Don't return until authorities say the water is fully receding — a second flood wave often follows.","Treat all water as contaminated: boil or use purification tablets; watch for diarrhoea, especially in children.","Photograph damage for relief claims before cleaning.","Beware snakes and scorpions displaced by water — use a stick and torch when moving debris.","Clean and disinfect wells before use; report dead livestock to the ward office for safe disposal."]},
+ land:{name:"⛰️ Landslide",intro:"Steep slopes, road cuts and deforested hillsides fail every monsoon across Nepal's hills. Landslides give warning signs — the skill is reading them and leaving early.",
+  before:["Learn the warning signs: new cracks in ground or walls, tilting trees or poles, doors suddenly jamming, springs appearing or turning muddy, small stones falling.","Plant deep-rooted trees and grass on slopes near your home; never cut a slope's toe or dump water onto it.","During heavy rain, sleep in the room furthest from the slope side — or stay with neighbours on safer ground.","Know your sideways escape route: never run downhill in a slide's path."],
+  during:["If you hear rumbling, cracking trees or see debris moving: run sideways (perpendicular) away from the path, shouting to warn others.","If escape is impossible, curl into a tight ball and protect your head.","Never cross a fresh slide to check on others — second slides are common; call 100 / 1149 instead."],
+  after:["Stay away from the slide area — loose debris can move again without rain.","Report blocked roads and buried homes to the ward office and police immediately; tell them how many people may be inside.","Watch the slope above for days after — delayed slides happen when saturated soil finally gives way.","Boil drinking water: slides often break pipes and contaminate sources."]},
+ fire:{name:"🔥 House & Forest Fire",intro:"Cooking fires, candles, kerosene and electrical faults burn homes year-round; forest fires sweep hill districts every dry season. Most fire deaths are from smoke, at night, in minutes.",
+  before:["Keep a bucket of sand and water near the kitchen; know how to turn off your gas cylinder and main switch with your eyes closed.","Never store kerosene, petrol or LPG near the cooking area; check cylinder pipes and regulators yearly.","Keep matches and lighters away from children; never leave cooking, candles or incense unattended.","Around the house, clear dry leaves and grass in fire season; villages should maintain fire lines before the dry months."],
+  during:["Get everyone out, then call 101. Never re-enter for belongings.","Crawl low under smoke; close doors behind you to slow the fire.","For a small pan fire: turn off the heat and cover with a lid or wet cloth — never pour water on burning oil.","Forest fire approaching: move to open ground, a road or a riverbank — away from the fire's uphill path."],
+  after:["Don't re-enter until the fire brigade or elders confirm it's out — hidden embers restart fires.","Treat burns with cool running water for 10+ minutes; no oil, paste or mud.","Check everyone for smoke inhalation — persistent coughing or confusion needs a hospital.","Find and fix the cause before cooking or sleeping there again."]},
+ thunder:{name:"⛈️ Lightning & Storm",intro:"Nepal is among the world's most lightning-prone countries, and lightning kills more people here in some years than floods do — mostly farmers and herders caught in open fields during pre-monsoon storms.",
+  before:["Watch the sky in Chaitra–Jestha afternoons: towering dark clouds mean go home early.","Teach children: thunder heard = go indoors, no exceptions.","Install work and grazing plans around the 3–6 PM storm window in pre-monsoon months."],
+  during:["Get inside a building or vehicle. If caught in the open: crouch low, feet together, head tucked — never lie flat, never shelter under an isolated tree.","Stay away from water, metal fences, tractors and hilltops; drop metal tools and umbrellas.","Wait 30 minutes after the last thunder before going back out.","Inside: avoid plumbing, corded phones and touching electrical equipment during the storm."],
+  after:["A lightning victim carries no charge — touch them and start help immediately; call 102.","Check for burns and irregular heartbeat; keep the person warm and still.","Report deaths or injuries to police — official records drive lightning-safety funding and warnings."]}
+};
+var tabsEl=document.getElementById('hazardTabs'), panel=document.getElementById('hazardPanel');
+Object.keys(HAZARDS).forEach(function(key,i){
+  var b=document.createElement('button'); b.type='button'; b.className='tab'; b.textContent=HAZARDS[key].name;
+  b.setAttribute('role','tab'); b.setAttribute('aria-selected', i===0?'true':'false');
+  b.addEventListener('click',function(){
+    tabsEl.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected','false');});
+    b.setAttribute('aria-selected','true'); renderHazard(key);
+  });
+  tabsEl.appendChild(b);
+});
+function list(arr){ return '<ul>'+arr.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'; }
+function renderHazard(key){
+  var h=HAZARDS[key];
+  panel.innerHTML='<div class="hazard-top"><h3>'+h.name+'</h3><p>'+h.intro+'</p></div>'
+   +'<div class="phase-grid">'
+   +'<div class="phase"><h4><span class="tag tag-before">Before</span> Prepare</h4>'+list(h.before)+'</div>'
+   +'<div class="phase"><h4><span class="tag tag-during">During</span> Survive</h4>'+list(h.during)+'</div>'
+   +'<div class="phase"><h4><span class="tag tag-after">After</span> Recover</h4>'+list(h.after)+'</div>'
+   +'</div>';
+}
+renderHazard('quake');
+
+/* ================= FAMILY PLAN ================= */
+var lastPlanText='';
+document.getElementById('planForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim()||'—';};
+  var rows=[
+    ['Household',v('fName')],['Meeting point near home',v('fMeet1')],['Backup meeting point',v('fMeet2')],
+    ['Out-of-area contact',v('fContact')],['Contact phone',v('fPhone')],['Who needs extra help',v('fNeeds')],['Home address',v('fHome')]
+  ];
+  var card=document.getElementById('planCard');
+  var html='<h3>📋 Family Emergency Plan</h3><dl>';
+  rows.forEach(function(r){ html+='<div><dt>'+r[0]+'</dt><dd>'+r[1].replace(/</g,'&lt;')+'</dd></div>'; });
+  html+='</dl><p style="font-size:.88rem;color:var(--muted);margin:12px 0 0">If separated: go to the meeting point. If you cannot reach it, call or text the out-of-area contact — long-distance lines often work when local ones fail. Children: memorise the contact number.</p>';
+  html+='<div class="plan-actions"><button type="button" id="dlPlan">⬇ Download plan (.txt)</button><button type="button" id="cpPlan">📋 Copy plan</button></div>';
+  card.innerHTML=html;
+  lastPlanText='SURAKSHA — FAMILY EMERGENCY PLAN\n'+rows.map(function(r){return r[0]+': '+r[1];}).join('\n')
+    +'\nEmergency: Police 100 · Fire 101 · Ambulance 102 · Disaster 1149'
+    +'\nIf separated: go to the meeting point, or call/text the out-of-area contact.';
+  document.getElementById('dlPlan').addEventListener('click',function(){
+    var blob=new Blob([lastPlanText],{type:'text/plain'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='family-emergency-plan.txt'; a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    showToast('Plan downloaded — print it and put it in the go-bag 📋');
+  });
+  document.getElementById('cpPlan').addEventListener('click',function(){
+    if(navigator.clipboard){ navigator.clipboard.writeText(lastPlanText).then(function(){showToast('Plan copied — paste it into your family chat 📋');}); }
+  });
+  card.scrollIntoView({behavior:'smooth',block:'nearest'});
+  showToast('Plan card generated ✅');
+});
+
+/* ================= REGION ================= */
+var REGIONS={
+ terai:{title:"🌾 Terai — your top risks: flood, snakebite, cold wave, fire",items:["Flood first: know your river's danger level, store documents high, and pre-decide your high-ground route before monsoon.","Keep ORS and purification tablets at home year-round — post-flood diarrhoea is the Terai's biggest killer.","Snakebite readiness: know the route to your nearest snakebite treatment centre; sleep with a torch and, if possible, under a tucked-in mosquito net (snakes enter ground beds).","Cold wave (Dec–Jan): check on elderly neighbours daily; ventilate rooms where coal/wood burns for heat.","Lightning: farm work should end early on stormy pre-monsoon afternoons — get off open fields when thunder sounds."]},
+ hills:{title:"⛰️ Hills — your top risks: earthquake, landslide, fire",items:["Landslide watch in monsoon: cracks, tilting trees, muddy springs = leave for safer ground and inform the ward office.","Earthquake: the hills' stone-and-mud houses are the most vulnerable — secure heavy items, keep exits clear, and choose your open ground now.","Road travel in monsoon: check highway status before leaving; never cross a slide or a flooded khola to 'save time'.","Forest fire season (Mar–May): clear dry leaves near the house and support community fire lines.","Keep 3 days of food and water at home — hill roads close for days after slides and snow."]},
+ himalaya:{title:"🏔️ Himalaya — your top risks: earthquake, avalanche, cold, isolation",items:["Isolation is the real hazard: keep 2 weeks of food, fuel and medicines stocked before winter — help may be weeks away.","Earthquake + landslide: choose open ground away from cliffs and moraine walls; expect trails to be cut.","Altitude & cold: keep extra blankets, a working stove with ventilation, and know the walk to the nearest health post in hours, not kilometres.","Avalanche awareness: after heavy snowfall, avoid steep snow slopes and gullies for at least 24–48 hours; travel in the early morning if you must cross snow.","Keep a radio and spare batteries — in the high Himalaya, radio may be your only news when networks fail."]}
+};
+document.getElementById('regionSel').addEventListener('change',function(){
+  var out=document.getElementById('regionOut'); var r=REGIONS[this.value];
+  if(!r){ out.hidden=true; return; }
+  out.innerHTML='<h3>'+r.title+'</h3><ul>'+r.items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul>';
+  out.hidden=false;
+});
+
+/* ================= TOAST ================= */
+var toastTimer;
+function showToast(msg){
+  var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');},2800);
+}
+updateProgress();
+</script>
+</body>
+</html>
