@@ -30,4 +30,4 @@ Nepal sits on a major seismic zone and faces destructive monsoon floods and land
 ## Author
 
 **Prakash Saud** — B.Arch. student, Far Western University, Mahendranagar, Nepal; OJT trainee at the Mahakali Irrigation Project Stage-III and the Mahakali River Training Project, Darchula.
-Portfolio: https://prakash-saud-portfolio.vercel.app/
+Portfolio: https://www.saudprakash.com.np/
